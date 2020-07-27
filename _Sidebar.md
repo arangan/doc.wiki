@@ -1,8 +1,8 @@
 ### Quick Reference
 
 
-Vim
+[Vim](Vim)
 ---
 
-Git
+[Git](Git)
 ---
