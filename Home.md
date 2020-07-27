@@ -1,3 +1,4 @@
-# Welcome to the doc wiki
-- Vim
-- Git
+# Quick Reference Wiki
+
+- [Vim](vim)
+- [Git](git)
