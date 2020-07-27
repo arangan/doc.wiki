@@ -1,4 +1,4 @@
 # Quick Reference Wiki
 
-- [Vim](vim)
-- [Git](git)
+- [Vim](Vim)
+- [Git](Git)
