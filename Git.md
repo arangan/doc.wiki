@@ -1,9 +1,4 @@
----
-layout: page
-title: Git
-permalink: /git
----
----
+# Quick Reference
 
 ## Basic
 
