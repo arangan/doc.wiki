@@ -1,4 +1,9 @@
-# Quick Reference
+---
+layout: page
+title: Git
+permalink: /git
+---
+---
 
 ## Basic
 
@@ -42,9 +47,8 @@
 |`git branch -d <branch_name>`|  Delete local branch|
 |`git push origin --delete <branch_name>`| delete remote branch on server|
 
-##### Remove Stale Branch
+##### Remove Stale Branch (when a branch is removed from remote but exists in the local remote-tracking branch)
 
-( when a branch is removed from remote but exists in the local remote-tracking branch )
 | Command | Description |
 | ------ | ------ |
 |`git remote prune origin`| Removes all stale branches|
