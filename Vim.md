@@ -1,4 +1,5 @@
 # Quick Reference
 
-###Show startup banner message
-:info
+### Show startup banner message
+
+`:info`
