@@ -151,3 +151,87 @@ git config --global user.email "Foo@foo.com"
 |`git config credential.helper 'cache --timeout 7200'`|  Cache password in memory for 7200 seconds|
 
 ---
+
+# Push an existing folder
+
+```git
+cd existing_folder
+
+git init --initial-branch=main
+
+git remote add origin https://gitlab.com/arangan/learnGit.git
+
+git add .
+
+git commit -m "Initial commit"
+
+git push -u origin main
+```
+
+---
+
+# Push an existing Git repository
+
+```git
+cd existing_repo
+
+git remote rename origin old-origin
+
+git remote add origin https://gitlab.com/arangan/learnGit.git
+
+git push -u origin --all
+
+git push -u origin --tags
+
+git config --local --unset remote.old-origin.url
+
+git config --local --unset remote.old-origin.fetch
+```
+---
+
+# SSH Key Management
+
+## Generate the Keys
+
+`ssh-keygen -t ed25519 -C "<comment>"`
+
+`ssh-keygen -o -t rsa -b 4096 -C "<comment>"`
+
+## Copy the public key to the Git hosting website
+
+`xclip -sel clip < ~/.ssh/id_ed25519.pub`
+
+## How to Update the password on the private key
+
+`ssh-keygen -p -f /path/to/ssh_key`
+
+## Create the config file
+Make sure the IdentifyFile points to the Private KEY and not Public Key
+
+```config
+~/.ssh/config
+
+Host github.com
+PreferredAuthentications publickey
+IdentityFile ~/.ssh/github/id_ed25519
+
+Host gitlab.com
+PreferredAuthentications publickey
+IdentityFile ~/.ssh/gitlab/id_rsa
+
+```
+
+## Verify Connection
+
+`ssh -T git@gitlab.com`
+
+`ssh -T git@github.com`
+
+
+## NO password prompt for the session
+
+Put in your password once for the login session and GIT will not prompt for a password for every remote operation
+
+`ssh-add /path/to/private_key`
+
+---
